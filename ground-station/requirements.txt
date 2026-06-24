@@ -6,3 +6,7 @@ sgp4>=2.22
 pydeck>=0.8.0
 Pillow>=10.0.0
 
+# Optional: enables the Gemini narrative backend in utils/ai_telemetry.py.
+# The module falls back to the rule-based engine when this is absent.
+# google-generativeai>=0.8.0
+
