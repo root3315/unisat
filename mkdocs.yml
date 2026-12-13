@@ -1,0 +1,126 @@
+site_name: UniSat
+site_url: https://root3315.github.io/unisat/
+
+theme:
+  name: material
+  font: false
+
+plugins:
+  - search:
+      lang: [en, ru]
+
+markdown_extensions:
+  - toc:
+      slugify: !!python/name:markdown.extensions.toc.slugify_unicode
+
+hooks:
+  - scripts/docs_hook.py
+
+validation:
+  nav:
+    omitted_files: warn
+  links:
+    anchors: warn
+    unrecognized_links: warn
+
+nav:
+  - Home: README.md
+  - Guides:
+      - Getting started: guides/USAGE_GUIDE.md
+      - Operations guide: guides/OPERATIONS_GUIDE.md
+      - Troubleshooting: guides/TROUBLESHOOTING.md
+  - Profile guides:
+      - Choosing a profile: ops/README.md
+      - CanSat minimal: ops/cansat_minimal.md
+      - CanSat standard: ops/cansat_standard.md
+      - CanSat advanced: ops/cansat_advanced.md
+      - CubeSat 1U: ops/cubesat_1u.md
+      - CubeSat 1.5U: ops/cubesat_1_5u.md
+      - CubeSat 2U: ops/cubesat_2u.md
+      - CubeSat 3U: ops/cubesat_3u.md
+      - CubeSat 6U: ops/cubesat_6u.md
+      - CubeSat 12U: ops/cubesat_12u.md
+      - Rocket avionics: ops/rocket_avionics.md
+      - High-altitude balloon: ops/hab_payload.md
+      - Drone: ops/drone.md
+  - Missions:
+      - Comparing mission packs: missions/README.md
+      - CanSat radiation:
+          - Overview: missions/cansat_radiation/README.md
+          - Critical design review: missions/cansat_radiation/CDR.md
+          - Science mission: missions/cansat_radiation/SCIENCE_MISSION.md
+          - Key data packet: missions/cansat_radiation/KEY_DATA_PACKET.md
+          - Presentation: missions/cansat_radiation/PRESENTATION.md
+          - Poster: missions/cansat_radiation/POSTER.md
+          - UzCanSat compliance: missions/cansat_radiation/UZCANSAT_COMPLIANCE.md
+      - Mission template:
+          - Overview: missions/_template/README.md
+          - Critical design review: missions/_template/CDR.md
+          - Science mission: missions/_template/SCIENCE_MISSION.md
+          - Key data packet: missions/_template/KEY_DATA_PACKET.md
+          - Presentation: missions/_template/PRESENTATION.md
+          - Poster: missions/_template/POSTER.md
+          - Compliance: missions/_template/COMPLIANCE.md
+  - Design:
+      - Architecture: design/architecture.md
+      - Universal platform: design/universal_platform.md
+      - Mission design: design/mission_design.md
+      - Communication protocol: design/communication_protocol.md
+      - Assembly guide: design/assembly_guide.md
+  - Budgets and analysis:
+      - Mass budget: budgets/mass_budget.md
+      - Power budget: budgets/power_budget.md
+      - Link budget: budgets/link_budget.md
+      - Orbit analysis: budgets/orbit_analysis.md
+      - Thermal analysis: budgets/thermal_analysis.md
+  - Reference:
+      - API reference: reference/API_REFERENCE.md
+      - Technical documentation: reference/TECHNICAL_DOCUMENTATION.md
+      - Style guide: reference/STYLE_GUIDE.md
+      - Requirements traceability: reference/REQUIREMENTS_TRACEABILITY.md
+  - Project:
+      - Gaps and roadmap: project/GAPS_AND_ROADMAP.md
+      - Regulatory compliance: project/REGULATORY.md
+      - Poster template: project/POSTER_TEMPLATE.md
+  - Architecture decision records:
+      - ADR index: adr/README.md
+      - ADR-001 No CSP: adr/ADR-001-no-csp.md
+      - ADR-002 Style adapter: adr/ADR-002-style-adapter.md
+      - ADR-003 A/B key store: adr/ADR-003-ab-keystore.md
+      - ADR-004 Replay counter zero sentinel: adr/ADR-004-replay-counter-zero-sentinel.md
+      - ADR-005 FDIR advisory split: adr/ADR-005-fdir-advisory-split.md
+      - ADR-006 Persistent log: adr/ADR-006-noinit-persistent-log.md
+      - ADR-007 HAL shim strategy: adr/ADR-007-hal-shim-strategy.md
+      - ADR-008 Command dispatcher wire format: adr/ADR-008-command-dispatcher-wire-format.md
+  - Hardware:
+      - CC1125 configuration: hardware/CC1125_configuration.md
+      - Radiation budget: hardware/radiation_budget.md
+  - Testing:
+      - Testing plan: testing/testing_plan.md
+      - Hardware-in-the-loop test plan: testing/hil_test_plan.md
+  - Characterization:
+      - Baselines: characterization/README.md
+      - Power profile: characterization/power_profile.md
+      - Stack usage: characterization/stack_usage.md
+      - Worst-case execution time: characterization/wcet.md
+  - Verification:
+      - AX.25 trace matrix: verification/ax25_trace_matrix.md
+      - Driver audit: verification/driver_audit.md
+  - Security:
+      - AX.25 threat model: security/ax25_threat_model.md
+  - Quality:
+      - Static analysis: quality/static_analysis.md
+  - Reliability:
+      - Fault detection, isolation and recovery: reliability/fdir.md
+  - Requirements:
+      - Software requirements specification: requirements/SRS.md
+  - Operations:
+      - Commissioning runbook: operations/commissioning_runbook.md
+  - Software bill of materials:
+      - SBOM summary: sbom/sbom-summary.md
+  - Tutorials:
+      - AX.25 walkthrough: tutorials/ax25_walkthrough.md
+  - Archived design and implementation:
+      - Overview: superpowers/README.md
+      - AX.25 design: superpowers/specs/2026-04-17-track1-ax25-design.md
+      - AX.25 implementation plan: superpowers/plans/2026-04-17-track1-ax25-implementation.md

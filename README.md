@@ -447,7 +447,7 @@ unisat/
 
 ## Documentation
 
-**Full index:** [`docs/README.md`](docs/README.md) — every doc in the repo, grouped by purpose.
+[Search the documentation](https://root3315.github.io/unisat/) · [Full index](docs/README.md)
 
 ### Start here
 
