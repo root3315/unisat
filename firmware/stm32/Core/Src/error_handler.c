@@ -24,10 +24,9 @@ static uint16_t error_count = 0;
 static uint16_t error_log_index = 0;
 static bool in_safe_mode = false;
 
+/** @brief Clear the error log and reset the safe-mode flag. */
 void Error_Init(void) {
-    memset(error_log, 0, sizeof(error_log));
-    error_count = 0;
-    error_log_index = 0;
+    Error_ClearLog();
     in_safe_mode = false;
 }
 
@@ -148,6 +147,7 @@ uint16_t Error_ReadFromEEPROM(ErrorEntry_t *entries, uint16_t max_count) {
     return 0;
 }
 
+/** @brief Clear the in-memory error log without changing safe mode. */
 void Error_ClearLog(void) {
     memset(error_log, 0, sizeof(error_log));
     error_count = 0;

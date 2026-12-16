@@ -56,13 +56,38 @@ void setUp(void)    { Error_Init(); }
 void tearDown(void) { /* nothing */ }
 
 
+static void populate_wrapped_log_in_safe_mode(void)
+{
+    Error_EnterSafeMode(ERR_WATCHDOG_TIMEOUT);
+    /* Safe-mode entry plus 64 more writes wraps the ring. */
+    for (int i = 0; i < 64; i++) {
+        Error_Log(ERR_SENSOR_TIMEOUT, ERROR_INFO, "timeout");
+    }
+    TEST_ASSERT_TRUE(Error_IsInSafeMode());
+    TEST_ASSERT_EQUAL(65, Error_GetCount());
+}
+
+static void assert_log_cleared(void)
+{
+    TEST_ASSERT_EQUAL(0, Error_GetCount());
+    ErrorEntry_t last = Error_GetLast();
+    TEST_ASSERT_EQUAL(0, last.timestamp);
+    TEST_ASSERT_EQUAL(ERR_NONE, last.code);
+    TEST_ASSERT_EQUAL(ERROR_DEBUG, last.severity);
+    TEST_ASSERT_EQUAL(0, last.subsystem);
+    TEST_ASSERT_EQUAL('\0', last.message[0]);
+}
+
 /* ------------------------------------------------------------------
  *  1. Init clears state.
  * ------------------------------------------------------------------ */
 void test_init_zeroes_log(void)
 {
     setUp();
-    TEST_ASSERT_EQUAL(0, Error_GetCount());
+    populate_wrapped_log_in_safe_mode();
+
+    Error_Init();
+    assert_log_cleared();
     TEST_ASSERT_FALSE(Error_IsInSafeMode());
 }
 
@@ -209,13 +234,19 @@ void test_safe_mode_exit_and_reenter(void)
 void test_clear_log_resets_state(void)
 {
     setUp();
-    for (int i = 0; i < 5; i++) {
-        Error_Log(ERR_SENSOR_TIMEOUT, ERROR_INFO, "x");
-    }
-    TEST_ASSERT_EQUAL(5, Error_GetCount());
+    populate_wrapped_log_in_safe_mode();
 
     Error_ClearLog();
-    TEST_ASSERT_EQUAL(0, Error_GetCount());
+    assert_log_cleared();
+    TEST_ASSERT_TRUE(Error_IsInSafeMode());
+
+    Error_Log(ERR_COMM_FAILURE, ERROR_WARNING, "uplink lost");
+    TEST_ASSERT_EQUAL(1, Error_GetCount());
+    ErrorEntry_t last = Error_GetLast();
+    TEST_ASSERT_EQUAL(ERR_COMM_FAILURE, last.code);
+    TEST_ASSERT_EQUAL(ERROR_WARNING, last.severity);
+    TEST_ASSERT_EQUAL_MEMORY("uplink lost", last.message,
+                             sizeof("uplink lost"));
 }
 
 
